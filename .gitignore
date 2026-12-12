@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Zwischenspeicher der gelesenen Eventseiten (im Workflow über actions/cache)
+cache/
+# Lokale Vorschau
+vorschau/

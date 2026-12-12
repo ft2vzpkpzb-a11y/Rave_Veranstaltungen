@@ -1,0 +1,30 @@
+{
+  "name": "Rave-Radar Wien",
+  "short_name": "Rave-Radar",
+  "description": "Techno- und Hardtechno-Raves in Wien, nach Nächten sortiert",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "lang": "de",
+  "background_color": "#000000",
+  "theme_color": "#e5e7eb",
+  "icons": [
+    {
+      "src": "icon-192.png?v=3d2f0c18",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png?v=2b8b6e02",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png?v=2f48b7eb",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

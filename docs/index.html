@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rave-Radar Wien</title>
+<meta name="description" content="Alle Techno- und Hardtechno-Raves in Wien, nach Nächten sortiert – mehrmals täglich automatisch aktualisiert.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e5e7eb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<link rel="icon" href="favicon-32.png?v=92625f15" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.ico?v=b636ee9e" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1717290f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rave-Radar">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="preload" href="schriften/unbounded.woff2?v=7fe7698b" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schriften/archivo.woff2?v=dc1c96e7" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Archivo"; src: url("schriften/archivo.woff2?v=dc1c96e7") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url("schriften/martian-mono.woff2?v=b547dca7") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Unbounded"; src: url("schriften/unbounded.woff2?v=7fe7698b") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+
+/* Layout: masthead, then a sticky filter strip over one column of nights (grouped by party night);
+   on wide screens a side rail holds counts, sources and limits. Concrete ground, signal orange, hazard stripe for hard nights. */
+:root {
+  --bg: #e5e7eb;          /* Beton */
+  --panel: #f7f8fa;       /* Fläche */
+  --ink: #0f1115;         /* Text */
+  --dim: #596070;         /* Nebentext */
+  --line: #c6cad3;        /* Linien */
+  --chip: #dde1e8;        /* Genre-Chips */
+  --signal: #c63b08;      /* Signalorange */
+  --signal-ink: #ffffff;
+  --hazard: #f3c300;      /* Warnstreifen = hart */
+  --hazard-ink: #121212;
+  --free: #17744a;        /* gratis */
+  --focus: #1f5fd6;
+  --font-display: "Unbounded", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-data: "Martian Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 5px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111318; --panel: #181b22; --ink: #eceef2; --dim: #9ba2b0; --line: #2c313b; --chip: #242834;
+    --signal: #ff7b35; --signal-ink: #1a0f08; --hazard: #f3c300; --hazard-ink: #121212;
+    --free: #52c28f; --focus: #7aa7ff;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.45; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.page { max-width: 1100px; margin: 0 auto; padding-inline: 16px; padding-block: 18px 56px; }
+@media (min-width: 720px) { .page { padding-inline: 28px; padding-block: 28px 64px; } }
+
+/* Masthead */
+.masthead { display: grid; gap: 10px; padding-block: 4px 16px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-icon { width: 44px; height: 44px; border-radius: 10px; flex: none; box-shadow: 0 0 0 1px var(--line); background: #000; }
+.eyebrow { margin: 0; font-family: var(--font-data); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.1rem, 8.5vw, 3.7rem); line-height: .95; letter-spacing: -.025em; text-wrap: balance; }
+h1 .w { color: var(--signal); }
+.lede { margin: 0; max-width: 58ch; color: var(--dim); }
+.status { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-family: var(--font-data); font-size: 12px; font-variant-numeric: tabular-nums; }
+.status .stamp { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .dot.live { animation: ping 2.4s ease-out infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 var(--signal); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+}
+.status .muted { color: var(--dim); }
+
+/* Filter strip */
+.filters { z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding-block: 10px; }
+.filters-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (min-width: 720px) {
+  .filters { position: sticky; top: env(safe-area-inset-top, 0px); }
+  .filters-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px; }
+  .filters-row::-webkit-scrollbar { display: none; }
+}
+.seg { display: inline-flex; flex: none; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
+.seg button { border: 0; border-right: 1px solid var(--line); background: transparent; padding: 9px 11px; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.seg button.hard-btn[aria-pressed="true"] { background: var(--hazard); color: var(--hazard-ink); }
+.search { flex: 1 1 100%; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); padding: 8px 10px; font: 16px var(--font-body); }
+@media (min-width: 720px) { .search { flex: 1 0 170px; min-width: 150px; font-size: 14px; } }
+.search::placeholder { color: var(--dim); }
+
+/* Layout */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 20px; }
+@media (min-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 290px; gap: 44px; }
+  .rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 76px); align-self: start; }
+}
+
+/* Nights */
+.nights { display: grid; gap: 30px; min-width: 0; align-content: start; }
+.night-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.night-date { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 5.6vw, 2.1rem); line-height: 1; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
+.night-date .wd { color: var(--signal); }
+.night-meta { margin: 0; font-family: var(--font-data); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.night-meta .rel { color: var(--signal); font-weight: 700; }
+
+.events { list-style: none; margin: 0; padding: 0; }
+.ev { display: grid; grid-template-columns: 4.7rem minmax(0, 1fr); gap: 4px 14px; padding-block: 15px; border-bottom: 1px solid var(--line); }
+.ev-time { display: flex; flex-direction: column; gap: 3px; padding-top: 2px; font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.t-start { font-size: 15px; font-weight: 700; }
+.t-end { font-size: 11.5px; color: var(--dim); }
+.t-live { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--signal); }
+.ev-main { display: grid; gap: 6px; min-width: 0; }
+.ev-title { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.ev-title a { text-decoration: none; }
+.ev-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ev-where { margin: 0; font-size: 14px; }
+.ev-where .area { color: var(--dim); }
+.ev-lineup { margin: 0; font-size: 13.5px; color: var(--dim); overflow-wrap: anywhere; }
+.ev-note { margin: 0; font-size: 13px; color: var(--dim); font-style: italic; }
+.tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tag { font-family: var(--font-data); font-size: 11px; font-weight: 500; line-height: 1; padding: 5px 7px; border-radius: 3px; background: var(--chip); color: var(--ink); white-space: nowrap; }
+.tag.hard { position: relative; overflow: hidden; padding-left: 20px; background: var(--hazard); color: var(--hazard-ink); font-weight: 700; letter-spacing: .04em; }
+.tag.hard::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 13px; background: repeating-linear-gradient(-45deg, var(--hazard-ink) 0 3px, var(--hazard) 3px 6px); }
+.tag.free { background: transparent; color: var(--free); box-shadow: inset 0 0 0 1px var(--free); font-weight: 700; }
+.tag.new { background: var(--signal); color: var(--signal-ink); font-weight: 700; letter-spacing: .04em; }
+.tag.kind { background: transparent; color: var(--dim); box-shadow: inset 0 0 0 1px var(--line); }
+.price { font-family: var(--font-data); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ev-links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; font-weight: 600; }
+.ev-links a { color: var(--signal); text-decoration: none; padding-block: 2px; }
+.ev-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* States */
+.state { display: grid; gap: 10px; padding: 22px; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--panel); }
+.state-title { margin: 0; font-weight: 600; font-size: 16px; }
+.state p { margin: 0; }
+.btn { justify-self: start; border: 1px solid var(--ink); border-radius: var(--radius); background: transparent; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.btn:hover { background: var(--ink); color: var(--bg); }
+
+/* Rail */
+.rail { display: grid; gap: 24px; align-content: start; min-width: 0; }
+.rail-block { display: grid; gap: 9px; }
+.rail h2 { margin: 0; font-family: var(--font-data); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.count { display: grid; gap: 5px; padding: 11px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.count b { font-family: var(--font-display); font-size: 22px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.count span { font-size: 12px; color: var(--dim); }
+.sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 14px; }
+.sources a { text-underline-offset: 3px; }
+.sources .src-note { color: var(--dim); font-size: 12.5px; }
+.sources .src-note.err { color: var(--signal); }
+.fine { margin: 0; font-size: 13px; color: var(--dim); max-width: 60ch; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="brand">
+      <img class="brand-icon" src="kopf-symbol.png?v=cca0ee62" width="44" height="44" alt="">
+      <p class="eyebrow">Techno · Hardtechno · Wien</p>
+    </div>
+    <h1>Rave-Radar <span class="w">Wien</span></h1>
+    <p class="lede">Alle Raves der nächsten Wochen an einem Ort, nach Nächten sortiert. Mehrmals am Tag automatisch neu zusammengesucht, auch die Abende kleiner Kollektive.</p>
+    <p class="status" id="status"><span class="stamp"><span class="dot"></span><span>Lade …</span></span></p>
+  </header>
+
+  <nav class="filters" aria-label="Filter">
+    <div class="filters-row">
+      <div class="seg" role="group" aria-label="Zeitraum" id="f-when">
+        <button type="button" id="w-all" data-when="all">Alle</button>
+        <button type="button" id="w-today" data-when="today">Heute</button>
+        <button type="button" id="w-weekend" data-when="weekend">Wochenende</button>
+        <button type="button" id="w-7" data-when="7">7 Tage</button>
+      </div>
+      <div class="seg" role="group" aria-label="Stil" id="f-style">
+        <button type="button" id="s-all" data-style="all">Alle Stile</button>
+        <button type="button" id="s-techno" data-style="techno">Techno</button>
+        <button type="button" id="s-hard" data-style="hard" class="hard-btn">Hard</button>
+      </div>
+      <div class="seg" role="group" aria-label="Eintritt">
+        <button type="button" id="f-free">Gratis</button>
+      </div>
+      <input class="search" id="f-q" type="search" placeholder="Club, DJ, Genre …" aria-label="Suche nach Club, DJ oder Genre" autocomplete="off">
+    </div>
+  </nav>
+
+  <div class="layout">
+    <main class="nights" id="list" aria-live="polite">
+      <div class="state">
+        <p class="state-title">Die Raves werden geladen …</p>
+        <p class="fine">Gleich stehen hier alle Techno- und Hardtechno-Events in Wien, nach Nächten sortiert, mit Uhrzeit, Club, Line-up, Preis und Link.</p>
+      </div>
+    </main>
+
+    <aside class="rail" aria-label="Überblick">
+      <section class="rail-block">
+        <h2>Kommende Termine</h2>
+        <div class="counts">
+          <div class="count"><b id="c-all">–</b><span>gesamt</span></div>
+          <div class="count"><b id="c-hard">–</b><span>hart</span></div>
+          <div class="count"><b id="c-free">–</b><span>gratis</span></div>
+        </div>
+      </section>
+      <section class="rail-block">
+        <h2>Durchsuchte Quellen</h2>
+        <ul class="sources" id="sources"></ul>
+      </section>
+      <section class="rail-block">
+        <h2>Was fehlt</h2>
+        <p class="fine">Raves, die nur in Instagram-Stories, per Telegram oder über geschlossene Gruppen angekündigt werden, kann das Radar nicht sehen. Resident Advisor lässt keine automatischen Abrufe zu. Ob ein Abend Techno ist, liest das Radar aus Titel und Beschreibung; Abende ohne Genre-Angabe nimmt es nur aus Clubs auf, die fast nur Techno spielen.</p>
+        <p class="fine">Zeiten und Preise ändern sich manchmal kurzfristig: vor dem Losgehen kurz auf der Event-Seite nachsehen.</p>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script type="application/json" id="daten">{"meta":{"updated_at":"2026-12-12T16:41:09+01:00","count":16,"new_count":16,"seeded":"2026-12-12","sources":[{"name":"oh schon hell","url":"https://ohschonhell.at/","note":"14 Abende","ok":true},{"name":"Das Werk","url":"https://www.daswerk.org/program","note":"7 Abende","ok":true},{"name":"volume.at","url":"https://www.volume.at/events/?genre=techno","note":"3 Abende","ok":true},{"name":"Kein Sonntag ohne Techno","url":"https://ksot.ticket.io/","note":"1 Abend","ok":true}],"note":"16 kommende Abende, davon 16 heute neu."},"events":[{"title":"CIVIC: Pressure","date":"2026-12-12","venue":"FLUCC","start":"23:00","end":"05:00","address":"Praterstern 5, 1020 Wien","lineup":"","genres":[],"kind":"","price":"€15","free":false,"hard":false,"url":"https://ohschonhell.at/date/aa-wien-12-12-2026-civic-pressure","tickets":"","instagram":"","note":"Genre nicht eindeutig angegeben.","source":"oh schon hell","first_seen":"2026-12-12","updated":"2026-12-12","id":"2026-12-12-flucc-civic-pressure"},{"title":"CONTRAST pres. DANCE MACABRE w/ SIMULA + ENEI + SKANTIA | 18+","date":"2026-12-12","venue":"Grelle Forelle","start":"23:00","end":"05:00","address":"Spittelauer Lände 12, 1090 Wien","lineup":"SIMULA, ENEI, SKANTIA, EN:VY, WINGZ, + CONTRAST Residents","genres":["Techno","Trance"],"kind":"","price":"","free":false,"hard":false,"url":"https://ohschonhell.at/date/grelle-forelle-wien-12-12-2026-contrast-pres-dance-macabre-w-simula-enei-skantia-18","tickets":"https://www.eventbrite.com/e/contrast-pres-dance-macabre-w-simula-enei-skantia-tickets-2004235101140?aff=oddtdtcreator","instagram":"","note":"Auch Drum & Bass.","source":"oh schon hell","first_seen":"2026-12-12","updated":"2026-12-12","id":"2026-12-12-grelle-forelle-contrast-pres-dance-macabre-w-simula-enei-skantia"},{"title":"REDIVIDER pres. Audrey Danza","date":"2026-12-12","venue":"Praterstrasse / PRST","start":"23:00","end":"05:00","address":"Praterstrasse 18, 1020 Wien","lineup":"Audrey Danza, Apua, DJ Deadlift, DREYA, TEZIBEL","genres":["Acid","Trance","Hypnotic","Oldschool"],"kind":"","price":"","free":false,"hard":false,"url":"https://ohschonhell.at/date/praterstrasse-prst-wien-12-12-2026-redivider-pres-audrey-danza","tickets":"","instagram":"","note":"Auch House.","source":"oh schon hell","first_seen":"2026-12-12","updated":"2026-12-12","id":"2026-12-12-praterstrasse-prst-redivider-pres-audrey-danza"},{"title":"Rave am Mittwoch","date":"2026-12-16","venue":"Das Werk","start":"23:00","end":"05:00","address":"Spittelauer Lände 12, Stadtbahnbogen 331., 1090 Wien","lineup":"","genres":[],"kind":"Wöchentlich","price":"","free":false,"hard":false,"url":"https://ohschonhell.at/date/das-werk-wien-16-12-2026-rave-am-mittwoch","tickets":"","instagram":"","note":"Genre nicht angegeben – der Club spielt meist Techno.","source":"oh schon hell, Das Werk","first_seen":"2026-12-12","updated":"2026-12-12","id":"2026-12-16-das-werk-rave-am-mittwoch"},{"title":"F*CKEN PLUS - Temudo","date":"2026-12-18","venue":"Grelle Forelle","start":"23:00","end":"05:00","address":"Spittelauer Lände 12, 1090 Wien","lineup":"","genres":[],"kind":"","price":"","free":false,"hard":false,"url":"https://ohschonhell.at/date/grelle-forelle-wien-18-12-2026-fcken-plus-temudo","tickets":"","instagram":"","note":"Genre nicht angegeben – der Club spielt meist Techno.","source":"oh schon hell","first_seen":"2026-12-12","updated":"2026-12-12","id":"2026-12-18-grelle-forelle-f-cken-plus-temudo"},{"title":"Herzfrequenz Weekender","date":"2026-12-18","venue":"Das Werk","start":"23:00","end":"05:00","address":"Spittelauer Lände 12, Stadtbahnbogen 331., 1090 Wien","lineup":"KØ:LAB, HNAS, BEN PARKER 030, CARLO KALU, CRAVE, CRYSTAL O, DJ WIFI, DJ WOLLE, GRAFUS, JOEY, JO TRAUNER, KAT ZE, KEHA, MELISSAH, YØNDER","genres":["Hardtechno","Hard Bounce"],"kind":"","price":"","free":false,"hard":true,"url":"https://ohschonhell.at/date/das-werk-wien-18-12-2026-herzfrequenz-weekender","tickets":"https://www.herzfrequenz-techno.com/","instagram":"","note":"","source":"oh schon hell, Das Werk","first_seen":"2026-12-12","updated":"2026-12-12","id":"2026-12-18-das-werk-herzfrequenz-weekender"},{"title":"VVAX – Vinyl Only Techno - 1 Year Anniversary","date":"2026-12-18","venue":"Club Lucia","start":"23:30","end":"05:30","address":"U-Bahnbogen 24-25, 1080 Wien","lineup":"pezel (deep-cut), AMOVV, CPR0, Dcascallana","genres":["Techno"],"kind":"","price":"","free":false,"hard":false,"url":"https://ohschonhell.at/date/club-lucia-wien-18-12-2026-vvax-vinyl-only-techno-1-year-anniversary","tickets":"https://www.volume.at/events/herr-leopold-2026-12-18/","instagram":"","note":"","source":"oh schon hell, volume.at","first_seen":"2026-12-12","updated":"2026-12-12","id":"2026-12-18-club-lucia-vvax-vinyl-only-techno-1-year-anniversary"},{"title":"technolog SPECIAL with Techflex (Shadow State/Naked Lunch)","date":"2026-12-18","venue":"Kramladen","start":"23:45","end":"05:45","address":"U-Bahnbogen 39-40, Lerchenfeldergürtel, 1080 Wien","lineup":"","genres":["Techno"],"kind":"","price":"Gratis","free":true,"hard":false,"url":"https://ohschonhell.at/date/kramladen-vienna-18-12-2026-technolog-special-with-techflex-shadow-state-naked-lunch","tickets":"https://www.volume.at/events/herr-leopold-2026-12-18/","instagram":"","note":"","source":"oh schon hell, volume.at","first_seen":"2026-12-12","updated":"2026-12-12","id":"2026-12-18-kramladen-technolog-special-with-techflex-shadow-state-naked"},{"title":"15YRS Grelle Forelle | MALUGI","date":"2026-12-19","venue":"Grelle Forelle","start":"23:00","end":"05:00","address":"Spittelauer Lände 12, 1090 Wien","lineup":"Malugi, Vivienna, Aschenbrenner","genres":[],"kind":"","price":"","free":false,"hard":false,"url":"https://ohschonhell.at/date/grelle-forelle-wien-19-12-2026-15yrs-grelle-forelle-malugi","tickets":"https://www.eventim-light.com/at/a/69284c91e54d302ec82b2635/e/6afc255081d0c0f1b1fd8d49","instagram":"","note":"Genre nicht angegeben – der Club spielt meist Techno.","source":"oh schon hell","first_seen":"2026-12-12","updated":"2026-12-12","id":"2026-12-19-grelle-forelle-15yrs-grelle-forelle-malugi"},{"title":"Herzfrequenz Weekender","date":"2026-12-19","venue":"Das Werk","start":"23:00","end":"05:00","address":"Spittelauer Lände 12, Stadtbahnbogen 331., 1090 Wien","lineup":"AMØN feat. FRONSI, NIKKI030, SEKTOR69, ADRIALIN, ARMAN SHADOW, CI_RED, DJ PARKVERBOT, FELI NIGHTINGALE, JOEY, RANTOM, VIERZUDREI, WO.IZZY, YOHAN.AIF","genres":["Hardtechno","Hard Bounce"],"kind":"","price":"","free":false,"hard":true,"url":"https://ohschonhell.at/date/das-werk-wien-19-12-2026-herzfrequenz-weekender","tickets":"https://www.herzfrequenz-techno.com/","instagram":"","note":"","source":"oh schon hell, Das Werk","first_seen":"2026-12-12","updated":"2026-12-12","id":"2026-12-19-das-werk-herzfrequenz-weekender"},{"title":"Rave am Mittwoch Special","date":"2026-12-25","venue":"Das Werk","start":"23:00","end":"05:00","address":"Spittelauer Lände 12, Stadtbahnbogen 331., 1090 Wien","lineup":"","genres":[],"kind":"","price":"","free":false,"hard":false,"url":"https://ohschonhell.at/date/das-werk-wien-25-12-2026-rave-am-mittwoch-special","tickets":"","instagram":"","note":"Genre nicht angegeben – der Club spielt meist Techno.","source":"oh schon hell, Das Werk","first_seen":"2026-12-12","updated":"2026-12-12","id":"2026-12-25-das-werk-rave-am-mittwoch-special"},{"title":"Synergy","date":"2026-12-26","venue":"Das Werk","start":"23:00","end":"05:00","address":"Spittelauer Lände 12, Stadtbahnbogen 331., 1090 Wien","lineup":"","genres":["Hardtechno","Trance"],"kind":"","price":"€15–18","free":false,"hard":true,"url":"https://ohschonhell.at/date/das-werk-wien-26-12-2026-synergy","tickets":"https://www.eventim-light.com/at/a/6802161154ba952b73241171/e/6ad5c908029cee9fb465348f","instagram":"","note":"","source":"oh schon hell, Das Werk","first_seen":"2026-12-12","updated":"2026-12-12","id":"2026-12-26-das-werk-synergy"},{"title":"Rave am Mittwoch","date":"2026-12-30","venue":"Das Werk","start":"23:00","end":"05:00","address":"Spittelauer Lände 12, Stadtbahnbogen 331., 1090 Wien","lineup":"","genres":[],"kind":"Wöchentlich","price":"","free":false,"hard":false,"url":"https://ohschonhell.at/date/das-werk-wien-30-12-2026-rave-am-mittwoch","tickets":"","instagram":"","note":"Genre nicht angegeben – der Club spielt meist Techno.","source":"oh schon hell, Das Werk","first_seen":"2026-12-12","updated":"2026-12-12","id":"2026-12-30-das-werk-rave-am-mittwoch"},{"title":"THE GRAND NYE | SCHLOSS COBENZL","date":"2026-12-31","venue":"Schloss Cobenzl","start":"20:00","end":"05:00","address":"Am Cobenzl 94, 1190 Wien","lineup":"","genres":["Techno"],"kind":"","price":"ab €23,50","free":false,"hard":false,"url":"https://ksot.ticket.io/Lr8xCx17/","tickets":"https://ksot.ticket.io/Lr8xCx17/","instagram":"","note":"","source":"Kein Sonntag ohne Techno","first_seen":"2026-12-12","updated":"2026-12-12","id":"2026-12-31-schloss-cobenzl-the-grand-nye-schloss-cobenzl"},{"title":"NYE 2027 | Grelle Forelle","date":"2026-12-31","venue":"Grelle Forelle","start":"22:00","end":"04:00","address":"Spittelauer Lände 12, 1090 Wien","lineup":"Marcel Fengler b2b Steya, Alex Maurer, Manu:Ra, Purrdition b2b Kat Ze","genres":["Techno"],"kind":"","price":"","free":false,"hard":false,"url":"https://ohschonhell.at/date/grelle-forelle-wien-31-12-2026-nye-2027-grelle-forelle","tickets":"https://www.eventim-light.com/at/a/69284c91e54d302ec82b2635/e/6b0584aa85f92abbf4ee0b05?lang=de","instagram":"","note":"","source":"oh schon hell, volume.at","first_seen":"2026-12-12","updated":"2026-12-12","id":"2026-12-31-grelle-forelle-nye-2027-grelle-forelle"},{"title":"Silvester im Werk","date":"2026-12-31","venue":"Das Werk","start":"23:00","end":"","address":"Spittelauer Lände 12, 1090 Wien","lineup":"","genres":[],"kind":"","price":"","free":false,"hard":false,"url":"https://www.daswerk.org/program","tickets":"","instagram":"","note":"Genre nicht angegeben – der Club spielt meist Techno.","source":"Das Werk","first_seen":"2026-12-12","updated":"2026-12-12","id":"2026-12-31-das-werk-silvester-im-werk"}]}</script>
+<script>
+(function () {
+  "use strict";
+
+  var HARD = ["hardtechno", "hard techno", "schranz", "hardgroove", "hard bounce", "bounce", "hard house", "hardhouse", "industrial", "tekno", "hardtek", "hardcore", "gabber", "frenchcore"];
+  var NON_TECHNO = ["house", "electronica", "live", "experimental", "drone", "noise", "drum & bass", "dnb", "hyperpop", "ambient", "disco"];
+  var WD = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+  var KEY = "rave-radar-wien:filters";
+
+  var state = { events: [], meta: null, loaded: false, error: null, f: loadFilters() };
+
+  function loadFilters() {
+    var base = { when: "all", style: "all", free: false, q: "" };
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return base;
+      var f = JSON.parse(raw) || {};
+      if (["all", "today", "weekend", "7"].indexOf(f.when) >= 0) base.when = f.when;
+      if (["all", "techno", "hard"].indexOf(f.style) >= 0) base.style = f.style;
+      base.free = f.free === true;
+    } catch (e) { /* storage not available */ }
+    return base;
+  }
+  function saveFilters() {
+    try { window.localStorage.setItem(KEY, JSON.stringify({ when: state.f.when, style: state.f.style, free: state.f.free })); } catch (e) { /* ignore */ }
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function safeUrl(u) {
+    if (!u) return null;
+    try {
+      var x = new URL(String(u));
+      return (x.protocol === "https:" || x.protocol === "http:") ? x.href : null;
+    } catch (e) { return null; }
+  }
+  function link(href, label) {
+    var a = el("a", null, label);
+    a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+    return a;
+  }
+  function str(v) { return typeof v === "string" ? v.trim() : ""; }
+  function lowerList(arr) { return Array.isArray(arr) ? arr.filter(function (g) { return typeof g === "string" && g.trim(); }).map(function (g) { return g.trim(); }) : []; }
+
+  function parseHM(s) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(str(s));
+    if (!m) return null;
+    var h = +m[1], mi = +m[2];
+    if (h > 24 || mi > 59) return null;
+    return [h === 24 ? 0 : h, mi, h === 24];
+  }
+  function dayOf(dateStr) {
+    var p = dateStr.split("-").map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function ymd(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function dayDiff(a, b) { return Math.round((startOfDay(a) - startOfDay(b)) / 86400000); }
+
+  function isHard(e) {
+    if (e.hard === true) return true;
+    return e.genres.some(function (g) { return HARD.indexOf(g.toLowerCase()) >= 0; });
+  }
+  function isTechno(e) {
+    if (isHard(e)) return true;
+    return e.genres.some(function (g) { return NON_TECHNO.indexOf(g.toLowerCase()) < 0; });
+  }
+
+  function normalize(raw) {
+    var date = str(raw.date);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+    var e = {
+      id: raw.id,
+      title: str(raw.title) || "Ohne Titel",
+      date: date,
+      start: str(raw.start),
+      end: str(raw.end),
+      venue: str(raw.venue),
+      address: str(raw.address),
+      lineup: str(raw.lineup),
+      genres: lowerList(raw.genres),
+      kind: str(raw.kind),
+      price: str(raw.price),
+      free: raw.free === true,
+      hard: raw.hard === true,
+      url: safeUrl(raw.url),
+      tickets: safeUrl(raw.tickets),
+      instagram: str(raw.instagram).replace(/^@/, ""),
+      note: str(raw.note),
+      firstSeen: str(raw.first_seen)
+    };
+    var day = dayOf(date);
+    var s = parseHM(e.start);
+    var startAbs = new Date(day.getTime());
+    if (s) {
+      startAbs.setHours(s[0], s[1], 0, 0);
+      if (s[2] || s[0] < 6) startAbs = addDays(startAbs, 1);
+    } else {
+      startAbs.setHours(22, 0, 0, 0);
+    }
+    var en = parseHM(e.end);
+    var endAbs;
+    if (en) {
+      endAbs = new Date(day.getTime());
+      endAbs.setHours(en[0], en[1], 0, 0);
+      var guard = 0;
+      while (endAbs <= startAbs && guard < 3) { endAbs = addDays(endAbs, 1); guard++; }
+    } else {
+      endAbs = new Date(startAbs.getTime() + 7 * 3600000);
+    }
+    e.startAbs = startAbs; e.endAbs = endAbs;
+    e.isHard = isHard(e); e.isTechno = isTechno(e);
+    e.daytime = !!(s && s[0] >= 6 && s[0] < 18 && !s[2]);
+    return e;
+  }
+
+  function area(address) {
+    if (!address) return "";
+    var m = /\b(1(0[1-9]|1\d|2[0-3])0)\b/.exec(address);
+    if (m) return parseInt(m[1].slice(1, 3), 10) + ". Bezirk";
+    var t = /\b\d{4}\s+([A-Za-zÄÖÜäöüß.\- ]+)/.exec(address);
+    return t ? t[1].trim() : "";
+  }
+
+  function weekendRange(today) {
+    var dow = today.getDay();
+    var fri;
+    if (dow === 5) fri = today; else if (dow === 6) fri = addDays(today, -1); else if (dow === 0) fri = addDays(today, -2); else fri = addDays(today, 5 - dow);
+    return [ymd(fri), ymd(addDays(fri, 2))];
+  }
+
+  function matches(e, now) {
+    var today = startOfDay(now);
+    var f = state.f;
+    if (f.when === "today") {
+      var running = e.startAbs <= now && e.endAbs > now;
+      if (!(e.date === ymd(today) || running)) return false;
+    } else if (f.when === "weekend") {
+      var r = weekendRange(today);
+      if (e.date < r[0] || e.date > r[1]) return false;
+    } else if (f.when === "7") {
+      if (e.date > ymd(addDays(today, 6))) return false;
+    }
+    if (f.style === "hard" && !e.isHard) return false;
+    if (f.style === "techno" && !e.isTechno) return false;
+    if (f.free && !e.free) return false;
+    var q = f.q.trim().toLowerCase();
+    if (q) {
+      var hay = [e.title, e.venue, e.lineup, e.genres.join(" "), e.kind, e.address, e.note].join(" ").toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  }
+
+  function seedDate() { return state.meta && typeof state.meta.seeded === "string" ? state.meta.seeded : ""; }
+  function isNew(e, now) {
+    if (!e.firstSeen || !/^\d{4}-\d{2}-\d{2}$/.test(e.firstSeen)) return false;
+    if (seedDate() && e.firstSeen <= seedDate()) return false;
+    return dayDiff(now, dayOf(e.firstSeen)) <= 1;
+  }
+
+  function fmtClock(d) { return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  function fmtDay(d) { return WD[d.getDay()] + " " + d.getDate() + "." + (d.getMonth() + 1) + "."; }
+
+  function renderStatus(now) {
+    var box = document.getElementById("status");
+    box.textContent = "";
+    var stamp = el("span", "stamp");
+    var dot = el("span", "dot");
+    stamp.appendChild(dot);
+    if (state.error) {
+      stamp.appendChild(el("span", null, "Eventliste nicht lesbar"));
+      box.appendChild(stamp);
+      return;
+    }
+    var upd = state.meta && typeof state.meta.updated_at === "string" ? new Date(state.meta.updated_at) : null;
+    if (upd && !isNaN(upd)) {
+      var ageH = (now - upd) / 3600000;
+      if (ageH < 30) dot.classList.add("live");
+      stamp.appendChild(el("span", null, "Aktualisiert " + fmtDay(upd) + ", " + fmtClock(upd)));
+      box.appendChild(stamp);
+      box.appendChild(el("span", "muted", ageH < 30 ? "mehrmals täglich neu" : "letztes Update ist über einen Tag her"));
+    } else {
+      stamp.appendChild(el("span", null, state.loaded ? "Noch kein Update-Stand" : "Lade …"));
+      box.appendChild(stamp);
+    }
+    if (state.loaded) {
+      var n = state.events.map(normalize).filter(function (e) { return e && e.endAbs > now && isNew(e, now); }).length;
+      if (n > 0) box.appendChild(el("span", "muted", n + (n === 1 ? " neuer Eintrag" : " neue Einträge") + " seit gestern"));
+    }
+  }
+
+  function renderCounts(all) {
+    document.getElementById("c-all").textContent = state.loaded ? all.length : "–";
+    document.getElementById("c-hard").textContent = state.loaded ? all.filter(function (e) { return e.isHard; }).length : "–";
+    document.getElementById("c-free").textContent = state.loaded ? all.filter(function (e) { return e.free; }).length : "–";
+  }
+
+  function renderSources() {
+    var list = document.getElementById("sources");
+    list.textContent = "";
+    var src = state.meta && Array.isArray(state.meta.sources) ? state.meta.sources : [];
+    src.slice(0, 14).forEach(function (s) {
+      if (!s || typeof s.name !== "string") return;
+      var li = el("li");
+      var u = safeUrl(s.url);
+      li.appendChild(u ? link(u, s.name) : el("span", null, s.name));
+      if (typeof s.note === "string" && s.note) {
+        li.appendChild(document.createTextNode(" "));
+        li.appendChild(el("span", "src-note" + (s.ok === false ? " err" : ""), s.note));
+      }
+      list.appendChild(li);
+    });
+  }
+
+  function relLabel(dateStr, now) {
+    var d = dayDiff(dayOf(dateStr), now);
+    if (d === 0) return "Heute";
+    if (d === 1) return "Morgen";
+    if (d < 0) return "Läuft noch";
+    if (d < 7) return "In " + d + " Tagen";
+    return "";
+  }
+
+  function renderEvent(e, now) {
+    var li = el("li", "ev");
+    var time = el("div", "ev-time");
+    time.appendChild(el("span", "t-start", e.start || "tba"));
+    if (e.end) time.appendChild(el("span", "t-end", "bis " + e.end));
+    if (e.startAbs <= now && e.endAbs > now) {
+      var live = el("span", "t-live");
+      var d = el("span", "dot live");
+      live.appendChild(d);
+      live.appendChild(document.createTextNode("läuft"));
+      time.appendChild(live);
+    }
+    li.appendChild(time);
+
+    var main = el("div", "ev-main");
+    var h = el("h3", "ev-title");
+    if (e.url) h.appendChild(link(e.url, e.title)); else h.textContent = e.title;
+    main.appendChild(h);
+
+    var where = el("p", "ev-where");
+    where.appendChild(document.createTextNode(e.venue || "Ort folgt"));
+    var ar = area(e.address);
+    if (ar) { where.appendChild(document.createTextNode(" · ")); where.appendChild(el("span", "area", ar)); }
+    main.appendChild(where);
+
+    if (e.lineup) main.appendChild(el("p", "ev-lineup", e.lineup));
+
+    var tags = el("div", "tags");
+    if (isNew(e, now)) tags.appendChild(el("span", "tag new", "NEU"));
+    if (e.isHard) tags.appendChild(el("span", "tag hard", "HARD"));
+    e.genres.slice(0, 5).forEach(function (g) { tags.appendChild(el("span", "tag", g)); });
+    if (e.kind) tags.appendChild(el("span", "tag kind", e.kind));
+    if (e.free) tags.appendChild(el("span", "tag free", "Gratis"));
+    if (e.price && !(e.free && /^gratis$/i.test(e.price))) tags.appendChild(el("span", "price", e.price));
+    if (tags.childNodes.length) main.appendChild(tags);
+
+    if (e.note) main.appendChild(el("p", "ev-note", e.note));
+
+    var links = el("div", "ev-links");
+    if (e.url) links.appendChild(link(e.url, "Infos ↗"));
+    if (e.tickets && e.tickets !== e.url) links.appendChild(link(e.tickets, "Tickets ↗"));
+    if (/^[A-Za-z0-9._]{1,30}$/.test(e.instagram)) links.appendChild(link("https://www.instagram.com/" + e.instagram + "/", "Instagram ↗"));
+    if (e.address) links.appendChild(link("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((e.venue ? e.venue + ", " : "") + e.address), "Karte ↗"));
+    if (links.childNodes.length) main.appendChild(links);
+
+    li.appendChild(main);
+    return li;
+  }
+
+  function stateBox(title, text, withReset) {
+    var box = el("div", "state");
+    box.appendChild(el("p", "state-title", title));
+    if (text) box.appendChild(el("p", "fine", text));
+    if (withReset) {
+      var b = el("button", "btn", "Filter zurücksetzen");
+      b.type = "button";
+      b.addEventListener("click", function () {
+        state.f = { when: "all", style: "all", free: false, q: "" };
+        document.getElementById("f-q").value = "";
+        saveFilters(); render();
+      });
+      box.appendChild(b);
+    }
+    return box;
+  }
+
+  function renderList(visible, now) {
+    var list = document.getElementById("list");
+    list.textContent = "";
+    if (state.error) {
+      list.appendChild(stateBox("Die Eventliste lässt sich gerade nicht lesen.", "Bitte die Seite neu laden. Hilft das nicht, ist beim letzten automatischen Update etwas schiefgegangen – das nächste behebt es meist von selbst.", false));
+      return;
+    }
+    if (!state.loaded) {
+      list.appendChild(stateBox("Die Raves werden geladen …", "Gleich stehen hier alle Techno- und Hardtechno-Events in Wien, nach Nächten sortiert, mit Uhrzeit, Club, Line-up, Preis und Link.", false));
+      return;
+    }
+    if (!state.events.length) {
+      list.appendChild(stateBox("Noch keine Events eingetragen.", "Das automatische Update füllt die Liste. Nach dem nächsten Durchlauf stehen hier die Raves der kommenden Wochen.", false));
+      return;
+    }
+    if (!visible.length) {
+      list.appendChild(stateBox("Für diese Auswahl gibt es gerade nichts.", "Versuch einen anderen Zeitraum oder Stil.", true));
+      return;
+    }
+    var groups = [];
+    var byDate = {};
+    visible.forEach(function (e) {
+      if (!byDate[e.date]) { byDate[e.date] = []; groups.push(e.date); }
+      byDate[e.date].push(e);
+    });
+    groups.sort();
+    groups.forEach(function (date) {
+      var evs = byDate[date];
+      var d = dayOf(date);
+      var sec = el("section", "night");
+      var head = el("header", "night-head");
+      var h2 = el("h2", "night-date");
+      h2.appendChild(el("span", "wd", WD[d.getDay()].toUpperCase()));
+      h2.appendChild(document.createTextNode(" " + d.getDate() + "." + (d.getMonth() + 1) + "."));
+      head.appendChild(h2);
+      var meta = el("p", "night-meta");
+      var rel = relLabel(date, now);
+      if (rel) { meta.appendChild(el("span", "rel", rel)); meta.appendChild(document.createTextNode(" · ")); }
+      var allDay = evs.every(function (e) { return e.daytime; });
+      meta.appendChild(document.createTextNode(allDay ? "Tagsüber" : "Nacht auf " + WD[addDays(d, 1).getDay()]));
+      meta.appendChild(document.createTextNode(" · " + evs.length + (evs.length === 1 ? " Event" : " Events")));
+      head.appendChild(meta);
+      sec.appendChild(head);
+      var ol = el("ol", "events");
+      evs.forEach(function (e) { ol.appendChild(renderEvent(e, now)); });
+      sec.appendChild(ol);
+      list.appendChild(sec);
+    });
+  }
+
+  function syncControls() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-when]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-when") === state.f.when)); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-style]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-style") === state.f.style)); });
+    document.getElementById("f-free").setAttribute("aria-pressed", String(state.f.free));
+  }
+
+  function render() {
+    var now = new Date();
+    var all = state.events.map(normalize).filter(function (e) { return e && e.endAbs > now; });
+    all.sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      if (a.startAbs - b.startAbs !== 0) return a.startAbs - b.startAbs;
+      return a.title.localeCompare(b.title, "de");
+    });
+    syncControls();
+    renderStatus(now);
+    renderCounts(all);
+    renderSources();
+    renderList(all.filter(function (e) { return matches(e, now); }), now);
+  }
+
+  function apply(data) {
+    if (!data || !Array.isArray(data.events)) return false;
+    state.events = data.events.filter(function (e) { return e && typeof e === "object"; });
+    state.meta = data.meta && typeof data.meta === "object" ? data.meta : null;
+    state.loaded = true;
+    state.error = null;
+    return true;
+  }
+
+  // Die Liste steckt in der Seite selbst – so ist sie sofort da, auch offline.
+  try {
+    if (!apply(JSON.parse(document.getElementById("daten").textContent))) state.error = "format";
+  } catch (e) { state.error = "parse"; }
+
+  // Wer die App vom Home-Bildschirm wieder hervorholt, bekommt den neuesten Stand,
+  // ohne neu laden zu müssen.
+  var lastCheck = Date.now();
+  function refresh() {
+    if (!window.fetch || Date.now() - lastCheck < 10 * 60000) return;
+    lastCheck = Date.now();
+    fetch("events.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+      if (!data || !data.meta || !state.meta || data.meta.updated_at === state.meta.updated_at) return;
+      if (apply(data)) render();
+    }).catch(function () { /* offline: weiter mit dem gespeicherten Stand */ });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-when]"), function (b) {
+    b.addEventListener("click", function () { state.f.when = b.getAttribute("data-when"); saveFilters(); render(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-style]"), function (b) {
+    b.addEventListener("click", function () { state.f.style = b.getAttribute("data-style"); saveFilters(); render(); });
+  });
+  document.getElementById("f-free").addEventListener("click", function () { state.f.free = !state.f.free; saveFilters(); render(); });
+  document.getElementById("f-q").addEventListener("input", function (ev) { state.f.q = ev.target.value || ""; render(); });
+
+  render();
+  setInterval(render, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { render(); refresh(); } });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+})();
+</script>
+</body>
+</html>

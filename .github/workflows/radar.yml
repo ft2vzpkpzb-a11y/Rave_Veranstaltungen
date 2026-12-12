@@ -1,0 +1,87 @@
+name: Rave-Radar aktualisieren
+
+on:
+  schedule:
+    # Dreimal täglich, zu einer krummen Minute (UTC): im Winter etwa 05:17, 12:17
+    # und 18:17 Wiener Zeit, im Sommer eine Stunde später. GitHub startet geplante
+    # Läufe oft deutlich verspätet – zur vollen Stunde am stärksten.
+    - cron: "17 4,11,17 * * *"
+  workflow_dispatch: # Knopf „Run workflow“ im Actions-Tab
+  push:
+    branches: [main]
+    paths:
+      - "radar/**"
+      - "vorlage/**"
+      - "assets/**"
+      - "rave_radar.py"
+      - ".github/workflows/radar.yml"
+
+permissions:
+  contents: write # Eventliste und Stand ins Repository schreiben
+  pages: write # auf GitHub Pages veröffentlichen
+  id-token: write # … dafür braucht deploy-pages ein Token
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Neuesten Stand holen
+        # Ein Lauf kann lange in der Warteschlange gestanden haben.
+        run: |
+          git fetch --quiet --depth=1 origin main
+          git reset --quiet --hard FETCH_HEAD
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Zwischenspeicher laden (bereits gelesene Eventseiten)
+        uses: actions/cache@v4
+        with:
+          path: cache
+          key: eventseiten-${{ github.run_id }}
+          restore-keys: eventseiten-
+
+      - name: Tests
+        run: python3 -m unittest discover -s tests
+
+      - name: Events sammeln und Seite bauen
+        # Scheitern alle Quellen, bricht der Lauf hier ab und die Seite bleibt, wie sie ist.
+        run: python3 rave_radar.py --site docs
+
+      - name: Stand sichern
+        # docs/ liegt im Repository: dort merkt sich das Radar, seit wann es ein Event kennt („NEU“).
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if git diff --quiet --cached; then
+            echo "Keine Änderung – nichts zu sichern."
+          else
+            git commit -m "Rave-Radar $(TZ=Europe/Vienna date '+%Y-%m-%d %H:%M')"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Seite für GitHub Pages verpacken
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.veroeffentlichung.outputs.page_url }}
+    steps:
+      - name: Auf GitHub Pages veröffentlichen
+        id: veroeffentlichung
+        # Voraussetzung: Settings → Pages → Source „GitHub Actions“.
+        uses: actions/deploy-pages@v4
