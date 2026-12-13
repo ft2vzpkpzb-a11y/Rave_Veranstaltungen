@@ -1,14 +1,14 @@
 {
  "meta": {
-  "updated_at": "2026-12-12T16:58:08+01:00",
-  "count": 16,
-  "new_count": 16,
+  "updated_at": "2026-12-13T07:52:07+01:00",
+  "count": 13,
+  "new_count": 0,
   "seeded": "2026-12-12",
   "sources": [
    {
     "name": "oh schon hell",
     "url": "https://ohschonhell.at/",
-    "note": "14 Abende",
+    "note": "11 Abende",
     "ok": true
    },
    {
@@ -30,83 +30,9 @@
     "ok": true
    }
   ],
-  "note": "16 kommende Abende, davon 16 heute neu."
+  "note": "13 kommende Abende, davon 0 heute neu."
  },
  "events": [
-  {
-   "title": "CIVIC: Pressure",
-   "date": "2026-12-12",
-   "venue": "FLUCC",
-   "start": "23:00",
-   "end": "05:00",
-   "address": "Praterstern 5, 1020 Wien",
-   "lineup": "",
-   "genres": [],
-   "kind": "",
-   "price": "€15",
-   "free": false,
-   "hard": false,
-   "url": "https://ohschonhell.at/date/aa-wien-12-12-2026-civic-pressure",
-   "tickets": "",
-   "instagram": "",
-   "note": "Genre nicht eindeutig angegeben.",
-   "source": "oh schon hell",
-   "first_seen": "2026-12-12",
-   "updated": "2026-12-12",
-   "id": "2026-12-12-flucc-civic-pressure"
-  },
-  {
-   "title": "CONTRAST pres. DANCE MACABRE w/ SIMULA + ENEI + SKANTIA | 18+",
-   "date": "2026-12-12",
-   "venue": "Grelle Forelle",
-   "start": "23:00",
-   "end": "05:00",
-   "address": "Spittelauer Lände 12, 1090 Wien",
-   "lineup": "SIMULA, ENEI, SKANTIA, EN:VY, WINGZ, + CONTRAST Residents",
-   "genres": [
-    "Techno",
-    "Trance"
-   ],
-   "kind": "",
-   "price": "",
-   "free": false,
-   "hard": false,
-   "url": "https://ohschonhell.at/date/grelle-forelle-wien-12-12-2026-contrast-pres-dance-macabre-w-simula-enei-skantia-18",
-   "tickets": "https://www.eventbrite.com/e/contrast-pres-dance-macabre-w-simula-enei-skantia-tickets-2004235101140?aff=oddtdtcreator",
-   "instagram": "",
-   "note": "Auch Drum & Bass.",
-   "source": "oh schon hell",
-   "first_seen": "2026-12-12",
-   "updated": "2026-12-12",
-   "id": "2026-12-12-grelle-forelle-contrast-pres-dance-macabre-w-simula-enei-skantia"
-  },
-  {
-   "title": "REDIVIDER pres. Audrey Danza",
-   "date": "2026-12-12",
-   "venue": "Praterstrasse / PRST",
-   "start": "23:00",
-   "end": "05:00",
-   "address": "Praterstrasse 18, 1020 Wien",
-   "lineup": "Audrey Danza, Apua, DJ Deadlift, DREYA, TEZIBEL",
-   "genres": [
-    "Acid",
-    "Trance",
-    "Hypnotic",
-    "Oldschool"
-   ],
-   "kind": "",
-   "price": "",
-   "free": false,
-   "hard": false,
-   "url": "https://ohschonhell.at/date/praterstrasse-prst-wien-12-12-2026-redivider-pres-audrey-danza",
-   "tickets": "",
-   "instagram": "",
-   "note": "Auch House.",
-   "source": "oh schon hell",
-   "first_seen": "2026-12-12",
-   "updated": "2026-12-12",
-   "id": "2026-12-12-praterstrasse-prst-redivider-pres-audrey-danza"
-  },
   {
    "title": "Rave am Mittwoch",
    "date": "2026-12-16",
@@ -126,7 +52,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-12",
+   "updated": "2026-12-13",
    "id": "2026-12-16-das-werk-rave-am-mittwoch"
   },
   {
@@ -148,7 +74,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-12",
+   "updated": "2026-12-13",
    "id": "2026-12-18-grelle-forelle-f-cken-plus-temudo"
   },
   {
@@ -173,7 +99,7 @@
    "note": "",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-12",
+   "updated": "2026-12-13",
    "id": "2026-12-18-das-werk-herzfrequenz-weekender"
   },
   {
@@ -197,7 +123,7 @@
    "note": "",
    "source": "oh schon hell, volume.at",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-12",
+   "updated": "2026-12-13",
    "id": "2026-12-18-club-lucia-vvax-vinyl-only-techno-1-year-anniversary"
   },
   {
@@ -221,7 +147,7 @@
    "note": "",
    "source": "oh schon hell, volume.at",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-12",
+   "updated": "2026-12-13",
    "id": "2026-12-18-kramladen-technolog-special-with-techflex-shadow-state-naked"
   },
   {
@@ -243,7 +169,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-12",
+   "updated": "2026-12-13",
    "id": "2026-12-19-grelle-forelle-15yrs-grelle-forelle-malugi"
   },
   {
@@ -268,7 +194,7 @@
    "note": "",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-12",
+   "updated": "2026-12-13",
    "id": "2026-12-19-das-werk-herzfrequenz-weekender"
   },
   {
@@ -290,7 +216,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-12",
+   "updated": "2026-12-13",
    "id": "2026-12-25-das-werk-rave-am-mittwoch-special"
   },
   {
@@ -315,7 +241,7 @@
    "note": "",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-12",
+   "updated": "2026-12-13",
    "id": "2026-12-26-das-werk-synergy"
   },
   {
@@ -337,7 +263,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-12",
+   "updated": "2026-12-13",
    "id": "2026-12-30-das-werk-rave-am-mittwoch"
   },
   {
@@ -352,7 +278,7 @@
     "Techno"
    ],
    "kind": "",
-   "price": "ab €23,50",
+   "price": "ab €28",
    "free": false,
    "hard": false,
    "url": "https://ksot.ticket.io/Lr8xCx17/",
@@ -361,7 +287,7 @@
    "note": "",
    "source": "Kein Sonntag ohne Techno",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-12",
+   "updated": "2026-12-13",
    "id": "2026-12-31-schloss-cobenzl-the-grand-nye-schloss-cobenzl"
   },
   {
@@ -385,7 +311,7 @@
    "note": "",
    "source": "oh schon hell, volume.at",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-12",
+   "updated": "2026-12-13",
    "id": "2026-12-31-grelle-forelle-nye-2027-grelle-forelle"
   },
   {
@@ -407,7 +333,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-12",
+   "updated": "2026-12-13",
    "id": "2026-12-31-das-werk-silvester-im-werk"
   }
  ]
