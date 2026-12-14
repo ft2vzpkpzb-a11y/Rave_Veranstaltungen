@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_at": "2026-12-13T07:52:07+01:00",
+  "updated_at": "2026-12-14T03:29:50+01:00",
   "count": 13,
   "new_count": 0,
   "seeded": "2026-12-12",
@@ -52,7 +52,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "id": "2026-12-16-das-werk-rave-am-mittwoch"
   },
   {
@@ -74,7 +74,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "id": "2026-12-18-grelle-forelle-f-cken-plus-temudo"
   },
   {
@@ -99,7 +99,7 @@
    "note": "",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "id": "2026-12-18-das-werk-herzfrequenz-weekender"
   },
   {
@@ -123,7 +123,7 @@
    "note": "",
    "source": "oh schon hell, volume.at",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "id": "2026-12-18-club-lucia-vvax-vinyl-only-techno-1-year-anniversary"
   },
   {
@@ -147,7 +147,7 @@
    "note": "",
    "source": "oh schon hell, volume.at",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "id": "2026-12-18-kramladen-technolog-special-with-techflex-shadow-state-naked"
   },
   {
@@ -169,7 +169,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "id": "2026-12-19-grelle-forelle-15yrs-grelle-forelle-malugi"
   },
   {
@@ -194,7 +194,7 @@
    "note": "",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "id": "2026-12-19-das-werk-herzfrequenz-weekender"
   },
   {
@@ -216,7 +216,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "id": "2026-12-25-das-werk-rave-am-mittwoch-special"
   },
   {
@@ -241,7 +241,7 @@
    "note": "",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "id": "2026-12-26-das-werk-synergy"
   },
   {
@@ -263,7 +263,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "id": "2026-12-30-das-werk-rave-am-mittwoch"
   },
   {
@@ -278,7 +278,7 @@
     "Techno"
    ],
    "kind": "",
-   "price": "ab €28",
+   "price": "ab €23,50",
    "free": false,
    "hard": false,
    "url": "https://ksot.ticket.io/Lr8xCx17/",
@@ -287,7 +287,7 @@
    "note": "",
    "source": "Kein Sonntag ohne Techno",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "id": "2026-12-31-schloss-cobenzl-the-grand-nye-schloss-cobenzl"
   },
   {
@@ -311,7 +311,7 @@
    "note": "",
    "source": "oh schon hell, volume.at",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "id": "2026-12-31-grelle-forelle-nye-2027-grelle-forelle"
   },
   {
@@ -333,7 +333,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "id": "2026-12-31-das-werk-silvester-im-werk"
   }
  ]
