@@ -1,20 +1,20 @@
 {
  "meta": {
-  "updated_at": "2026-12-16T16:24:18+01:00",
-  "count": 20,
-  "new_count": 8,
+  "updated_at": "2026-12-17T00:26:32+01:00",
+  "count": 19,
+  "new_count": 0,
   "seeded": "2026-12-12",
   "sources": [
    {
     "name": "oh schon hell",
     "url": "https://ohschonhell.at/",
-    "note": "19 Abende",
+    "note": "18 Abende",
     "ok": true
    },
    {
     "name": "Das Werk",
     "url": "https://www.daswerk.org/program",
-    "note": "7 Abende",
+    "note": "6 Abende",
     "ok": true
    },
    {
@@ -30,31 +30,9 @@
     "ok": true
    }
   ],
-  "note": "20 kommende Abende, davon 8 heute neu."
+  "note": "19 kommende Abende, davon 0 heute neu."
  },
  "events": [
-  {
-   "title": "Rave am Mittwoch",
-   "date": "2026-12-16",
-   "venue": "Das Werk",
-   "start": "23:00",
-   "end": "05:00",
-   "address": "Spittelauer Lände 12, Stadtbahnbogen 331., 1090 Wien",
-   "lineup": "",
-   "genres": [],
-   "kind": "Wöchentlich",
-   "price": "",
-   "free": false,
-   "hard": false,
-   "url": "https://ohschonhell.at/date/das-werk-wien-16-12-2026-rave-am-mittwoch",
-   "tickets": "",
-   "instagram": "",
-   "note": "Genre nicht angegeben – der Club spielt meist Techno.",
-   "source": "oh schon hell, Das Werk",
-   "first_seen": "2026-12-12",
-   "updated": "2026-12-16",
-   "id": "2026-12-16-das-werk-rave-am-mittwoch"
-  },
   {
    "title": "Cybertribe pres. Club Gspusi, Vienna",
    "date": "2026-12-18",
@@ -78,7 +56,7 @@
    "note": "",
    "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2026-12-18-the-loft-cybertribe-pres-club-gspusi-vienna"
   },
   {
@@ -100,7 +78,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2026-12-18-grelle-forelle-f-cken-plus-temudo"
   },
   {
@@ -125,7 +103,7 @@
    "note": "",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2026-12-18-das-werk-herzfrequenz-weekender"
   },
   {
@@ -149,7 +127,7 @@
    "note": "Knapp außerhalb Wiens (Vösendorf).",
    "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2026-12-18-club-exil-ritual-x-yn-with-chris-liebing"
   },
   {
@@ -173,7 +151,7 @@
    "note": "",
    "source": "oh schon hell, volume.at",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2026-12-18-club-lucia-vvax-vinyl-only-techno-1-year-anniversary"
   },
   {
@@ -197,7 +175,7 @@
    "note": "",
    "source": "oh schon hell, volume.at",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2026-12-18-kramladen-technolog-special-with-techflex-shadow-state-naked"
   },
   {
@@ -222,7 +200,7 @@
    "note": "",
    "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2026-12-19-flucc-technoage-from-three-o-clock-clubbing-33"
   },
   {
@@ -244,7 +222,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2026-12-19-grelle-forelle-15yrs-grelle-forelle-malugi"
   },
   {
@@ -269,7 +247,7 @@
    "note": "",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2026-12-19-das-werk-herzfrequenz-weekender"
   },
   {
@@ -293,7 +271,7 @@
    "note": "",
    "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2026-12-19-kramladen-xperiment-nights"
   },
   {
@@ -315,7 +293,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2026-12-25-das-werk-rave-am-mittwoch-special"
   },
   {
@@ -340,7 +318,7 @@
    "note": "",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2026-12-26-das-werk-synergy"
   },
   {
@@ -362,7 +340,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2026-12-30-das-werk-rave-am-mittwoch"
   },
   {
@@ -386,7 +364,7 @@
    "note": "",
    "source": "Kein Sonntag ohne Techno",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2026-12-31-schloss-cobenzl-the-grand-nye-schloss-cobenzl"
   },
   {
@@ -410,7 +388,7 @@
    "note": "",
    "source": "oh schon hell, volume.at",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2026-12-31-grelle-forelle-nye-2027-grelle-forelle"
   },
   {
@@ -420,19 +398,19 @@
    "start": "01:00",
    "end": "07:00",
    "address": "Spittelauer Lände 12, Stadtbahnbogen 331., 1090 Wien",
-   "lineup": "",
+   "lineup": "Arman Shadow, Trugbild, Rantom, Joey b2b DJ Wolle, Discosoda, DJ Wifi, Wo. Izzy, Kandy, Felinightingale, Kristus, Pinlotion b2b Qaoz, Luzzt",
    "genres": [],
    "kind": "",
    "price": "",
    "free": false,
    "hard": false,
    "url": "https://ohschonhell.at/date/das-werk-wien-01-01-2027-new-years-rave",
-   "tickets": "",
+   "tickets": "https://www.eventim-light.com/at/a/623a01d54f99ba1c8b632d22/e/6b1d7c35a825c2f98576aea9",
    "instagram": "",
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2026-12-31-das-werk-new-years-rave"
   },
   {
@@ -456,7 +434,7 @@
    "note": "",
    "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2027-01-02-das-werk-techno-obscene-37"
   },
   {
@@ -478,7 +456,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2027-01-08-grelle-forelle-george-radsport-grelle-forelle-club-night"
   },
   {
@@ -500,7 +478,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "id": "2027-01-15-grelle-forelle-fish-market-w-oscar-mulero"
   }
  ]
