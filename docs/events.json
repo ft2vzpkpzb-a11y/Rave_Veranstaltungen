@@ -1,20 +1,20 @@
 {
  "meta": {
-  "updated_at": "2026-12-19T21:16:45+01:00",
-  "count": 15,
-  "new_count": 2,
+  "updated_at": "2026-12-20T11:09:01+01:00",
+  "count": 11,
+  "new_count": 0,
   "seeded": "2026-12-12",
   "sources": [
    {
     "name": "oh schon hell",
     "url": "https://ohschonhell.at/",
-    "note": "14 Abende",
+    "note": "10 Abende",
     "ok": true
    },
    {
     "name": "Das Werk",
     "url": "https://www.daswerk.org/program",
-    "note": "5 Abende",
+    "note": "4 Abende",
     "ok": true
    },
    {
@@ -30,105 +30,9 @@
     "ok": true
    }
   ],
-  "note": "15 kommende Abende, davon 2 heute neu."
+  "note": "11 kommende Abende, davon 0 heute neu."
  },
  "events": [
-  {
-   "title": "techNOage, from three o'clock clubbing #33",
-   "date": "2026-12-19",
-   "venue": "FLUCC",
-   "start": "15:00",
-   "end": "21:00",
-   "address": "Praterstern 5, 1020 Wien",
-   "lineup": "Kay Barton, KRETA, SNDR_Xone (aka Xnone 108)",
-   "genres": [
-    "Techno",
-    "Oldschool"
-   ],
-   "kind": "Tagsüber",
-   "price": "",
-   "free": false,
-   "hard": false,
-   "url": "https://ohschonhell.at/date/aa-wien-19-12-2026-technoage-from-three-oclock-clubbing-33",
-   "tickets": "",
-   "instagram": "",
-   "note": "",
-   "source": "oh schon hell",
-   "first_seen": "2026-12-16",
-   "updated": "2026-12-19",
-   "id": "2026-12-19-flucc-technoage-from-three-o-clock-clubbing-33"
-  },
-  {
-   "title": "15YRS Grelle Forelle | MALUGI",
-   "date": "2026-12-19",
-   "venue": "Grelle Forelle",
-   "start": "23:00",
-   "end": "05:00",
-   "address": "Spittelauer Lände 12, 1090 Wien",
-   "lineup": "Malugi, Vivienna, Aschenbrenner",
-   "genres": [],
-   "kind": "",
-   "price": "",
-   "free": false,
-   "hard": false,
-   "url": "https://ohschonhell.at/date/grelle-forelle-wien-19-12-2026-15yrs-grelle-forelle-malugi",
-   "tickets": "https://www.eventim-light.com/at/a/69284c91e54d302ec82b2635/e/6afc255081d0c0f1b1fd8d49",
-   "instagram": "",
-   "note": "Genre nicht angegeben – der Club spielt meist Techno.",
-   "source": "oh schon hell",
-   "first_seen": "2026-12-12",
-   "updated": "2026-12-19",
-   "id": "2026-12-19-grelle-forelle-15yrs-grelle-forelle-malugi"
-  },
-  {
-   "title": "Herzfrequenz Weekender",
-   "date": "2026-12-19",
-   "venue": "Das Werk",
-   "start": "23:00",
-   "end": "05:00",
-   "address": "Spittelauer Lände 12, Stadtbahnbogen 331., 1090 Wien",
-   "lineup": "AMØN feat. FRONSI, NIKKI030, SEKTOR69, ADRIALIN, ARMAN SHADOW, CI_RED, DJ PARKVERBOT, FELI NIGHTINGALE, JOEY, RANTOM, VIERZUDREI, WO.IZZY, YOHAN.AIF",
-   "genres": [
-    "Hardtechno",
-    "Hard Bounce"
-   ],
-   "kind": "",
-   "price": "",
-   "free": false,
-   "hard": true,
-   "url": "https://ohschonhell.at/date/das-werk-wien-19-12-2026-herzfrequenz-weekender",
-   "tickets": "https://www.herzfrequenz-techno.com/",
-   "instagram": "",
-   "note": "",
-   "source": "oh schon hell, Das Werk",
-   "first_seen": "2026-12-12",
-   "updated": "2026-12-19",
-   "id": "2026-12-19-das-werk-herzfrequenz-weekender"
-  },
-  {
-   "title": "Xperiment Nights",
-   "date": "2026-12-19",
-   "venue": "Kramladen",
-   "start": "23:59",
-   "end": "05:59",
-   "address": "U-Bahnbogen 39-40, Lerchenfeldergürtel, 1080 Wien",
-   "lineup": "Leen Tilt, Relinquo, MORASS, Ecoton",
-   "genres": [
-    "Techno"
-   ],
-   "kind": "",
-   "price": "",
-   "free": false,
-   "hard": false,
-   "url": "https://ohschonhell.at/date/kramladen-wien-19-12-2026-xperiment-nights",
-   "tickets": "",
-   "instagram": "",
-   "note": "",
-   "source": "oh schon hell",
-   "first_seen": "2026-12-16",
-   "updated": "2026-12-19",
-   "id": "2026-12-19-kramladen-xperiment-nights"
-  },
   {
    "title": "Rave am Mittwoch Special",
    "date": "2026-12-25",
@@ -148,7 +52,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "id": "2026-12-25-das-werk-rave-am-mittwoch-special"
   },
   {
@@ -173,7 +77,7 @@
    "note": "",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "id": "2026-12-26-das-werk-synergy"
   },
   {
@@ -195,7 +99,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "id": "2026-12-30-das-werk-rave-am-mittwoch"
   },
   {
@@ -219,7 +123,7 @@
    "note": "",
    "source": "Kein Sonntag ohne Techno",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "id": "2026-12-31-schloss-cobenzl-the-grand-nye-schloss-cobenzl"
   },
   {
@@ -243,7 +147,7 @@
    "note": "",
    "source": "oh schon hell, volume.at",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "id": "2026-12-31-grelle-forelle-nye-2027-grelle-forelle"
   },
   {
@@ -265,7 +169,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "id": "2026-12-31-das-werk-new-years-rave"
   },
   {
@@ -289,7 +193,7 @@
    "note": "",
    "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "id": "2027-01-02-das-werk-techno-obscene-37"
   },
   {
@@ -311,7 +215,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "id": "2027-01-08-grelle-forelle-george-radsport-grelle-forelle-club-night"
   },
   {
@@ -333,7 +237,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "id": "2027-01-15-grelle-forelle-fish-market-w-oscar-mulero"
   },
   {
@@ -355,7 +259,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-19",
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "id": "2027-01-22-grelle-forelle-mixed-w-dj-guestlist"
   },
   {
@@ -379,7 +283,7 @@
    "note": "",
    "source": "oh schon hell",
    "first_seen": "2026-12-19",
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "id": "2027-01-22-praterdome-triple-a-events-presents-access-another-atmosphere"
   }
  ]
