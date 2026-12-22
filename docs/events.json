@@ -1,14 +1,14 @@
 {
  "meta": {
-  "updated_at": "2026-12-22T12:38:27+01:00",
-  "count": 11,
-  "new_count": 0,
+  "updated_at": "2026-12-22T22:58:08+01:00",
+  "count": 12,
+  "new_count": 1,
   "seeded": "2026-12-12",
   "sources": [
    {
     "name": "oh schon hell",
     "url": "https://ohschonhell.at/",
-    "note": "10 Abende",
+    "note": "11 Abende",
     "ok": true
    },
    {
@@ -30,7 +30,7 @@
     "ok": true
    }
   ],
-  "note": "11 kommende Abende, davon 0 heute neu."
+  "note": "12 kommende Abende, davon 1 heute neu."
  },
  "events": [
   {
@@ -285,6 +285,28 @@
    "first_seen": "2026-12-19",
    "updated": "2026-12-22",
    "id": "2027-01-22-praterdome-triple-a-events-presents-access-another-atmosphere"
+  },
+  {
+   "title": "FJAAK | TURBO",
+   "date": "2027-01-23",
+   "venue": "Grelle Forelle",
+   "start": "23:00",
+   "end": "05:00",
+   "address": "Spittelauer Lände 12, 1090 Wien",
+   "lineup": "FJAAK, Violetta, EMBAIXADOR",
+   "genres": [],
+   "kind": "",
+   "price": "",
+   "free": false,
+   "hard": false,
+   "url": "https://ohschonhell.at/date/grelle-forelle-wien-23-01-2027-fjaak-turbo",
+   "tickets": "https://www.eventim-light.com/at/a/69284c91e54d302ec82b2635/e/6b2a8e8985f88038af59ba3c?lang=de",
+   "instagram": "",
+   "note": "Genre nicht angegeben – der Club spielt meist Techno.",
+   "source": "oh schon hell",
+   "first_seen": "2026-12-22",
+   "updated": "2026-12-22",
+   "id": "2027-01-23-grelle-forelle-fjaak-turbo"
   }
  ]
 }
