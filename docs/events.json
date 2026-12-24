@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_at": "2026-12-23T22:56:44+01:00",
+  "updated_at": "2026-12-24T12:28:56+01:00",
   "count": 12,
   "new_count": 0,
   "seeded": "2026-12-12",
@@ -52,7 +52,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-23",
+   "updated": "2026-12-24",
    "id": "2026-12-25-das-werk-rave-am-mittwoch-special"
   },
   {
@@ -77,7 +77,7 @@
    "note": "",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-23",
+   "updated": "2026-12-24",
    "id": "2026-12-26-das-werk-synergy"
   },
   {
@@ -99,7 +99,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-23",
+   "updated": "2026-12-24",
    "id": "2026-12-30-das-werk-rave-am-mittwoch"
   },
   {
@@ -123,7 +123,7 @@
    "note": "",
    "source": "Kein Sonntag ohne Techno",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-23",
+   "updated": "2026-12-24",
    "id": "2026-12-31-schloss-cobenzl-the-grand-nye-schloss-cobenzl"
   },
   {
@@ -147,7 +147,7 @@
    "note": "",
    "source": "oh schon hell, volume.at",
    "first_seen": "2026-12-12",
-   "updated": "2026-12-23",
+   "updated": "2026-12-24",
    "id": "2026-12-31-grelle-forelle-nye-2027-grelle-forelle"
   },
   {
@@ -169,7 +169,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-23",
+   "updated": "2026-12-24",
    "id": "2026-12-31-das-werk-new-years-rave"
   },
   {
@@ -193,7 +193,7 @@
    "note": "",
    "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-23",
+   "updated": "2026-12-24",
    "id": "2027-01-02-das-werk-techno-obscene-37"
   },
   {
@@ -215,7 +215,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-23",
+   "updated": "2026-12-24",
    "id": "2027-01-08-grelle-forelle-george-radsport-grelle-forelle-club-night"
   },
   {
@@ -225,7 +225,7 @@
    "start": "23:00",
    "end": "05:00",
    "address": "Spittelauer Lände 12, 1090 Wien",
-   "lineup": "Oscar Mulero, more coming soon",
+   "lineup": "Oscar Mulero, Gerald VDH, Manu:ra",
    "genres": [],
    "kind": "",
    "price": "",
@@ -237,7 +237,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-23",
+   "updated": "2026-12-24",
    "id": "2027-01-15-grelle-forelle-fish-market-w-oscar-mulero"
   },
   {
@@ -259,7 +259,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-19",
-   "updated": "2026-12-23",
+   "updated": "2026-12-24",
    "id": "2027-01-22-grelle-forelle-mixed-w-dj-guestlist"
   },
   {
@@ -283,7 +283,7 @@
    "note": "",
    "source": "oh schon hell",
    "first_seen": "2026-12-19",
-   "updated": "2026-12-23",
+   "updated": "2026-12-24",
    "id": "2027-01-22-praterdome-triple-a-events-presents-access-another-atmosphere"
   },
   {
@@ -305,7 +305,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-22",
-   "updated": "2026-12-23",
+   "updated": "2026-12-24",
    "id": "2027-01-23-grelle-forelle-fjaak-turbo"
   }
  ]
