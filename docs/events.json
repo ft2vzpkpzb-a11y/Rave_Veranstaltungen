@@ -1,8 +1,8 @@
 {
  "meta": {
-  "updated_at": "2026-12-26T17:52:03+01:00",
-  "count": 17,
-  "new_count": 6,
+  "updated_at": "2026-12-26T21:53:58+01:00",
+  "count": 19,
+  "new_count": 8,
   "seeded": "2026-12-12",
   "sources": [
    {
@@ -14,7 +14,7 @@
    {
     "name": "Das Werk",
     "url": "https://www.daswerk.org/program",
-    "note": "9 Abende",
+    "note": "11 Abende",
     "ok": true
    },
    {
@@ -30,7 +30,7 @@
     "ok": true
    }
   ],
-  "note": "17 kommende Abende, davon 6 heute neu."
+  "note": "19 kommende Abende, davon 8 heute neu."
  },
  "events": [
   {
@@ -266,6 +266,28 @@
    "id": "2027-01-13-das-werk-rave-am-mittwoch"
   },
   {
+   "title": "Dystopia",
+   "date": "2027-01-15",
+   "venue": "Das Werk",
+   "start": "23:00",
+   "end": "",
+   "address": "Spittelauer Lände 12, 1090 Wien",
+   "lineup": "",
+   "genres": [],
+   "kind": "",
+   "price": "",
+   "free": false,
+   "hard": false,
+   "url": "https://www.daswerk.org/program",
+   "tickets": "",
+   "instagram": "",
+   "note": "Genre nicht angegeben – der Club spielt meist Techno.",
+   "source": "Das Werk",
+   "first_seen": "2026-12-26",
+   "updated": "2026-12-26",
+   "id": "2027-01-15-das-werk-dystopia"
+  },
+  {
    "title": "FISH MARKET w/ Oscar Mulero",
    "date": "2027-01-15",
    "venue": "Grelle Forelle",
@@ -288,6 +310,28 @@
    "id": "2027-01-15-grelle-forelle-fish-market-w-oscar-mulero"
   },
   {
+   "title": "Reflect pres. Metaraph",
+   "date": "2027-01-16",
+   "venue": "Das Werk",
+   "start": "23:00",
+   "end": "",
+   "address": "Spittelauer Lände 12, 1090 Wien",
+   "lineup": "",
+   "genres": [],
+   "kind": "",
+   "price": "",
+   "free": false,
+   "hard": false,
+   "url": "https://www.daswerk.org/program",
+   "tickets": "",
+   "instagram": "",
+   "note": "Genre nicht angegeben – der Club spielt meist Techno.",
+   "source": "Das Werk",
+   "first_seen": "2026-12-26",
+   "updated": "2026-12-26",
+   "id": "2027-01-16-das-werk-reflect-pres-metaraph"
+  },
+  {
    "title": "Rave am Mittwoch",
    "date": "2027-01-20",
    "venue": "Das Werk",
@@ -308,6 +352,28 @@
    "first_seen": "2026-12-26",
    "updated": "2026-12-26",
    "id": "2027-01-20-das-werk-rave-am-mittwoch"
+  },
+  {
+   "title": "Golpe Invites w/ Rudosa",
+   "date": "2027-01-22",
+   "venue": "Das Werk",
+   "start": "23:00",
+   "end": "",
+   "address": "Spittelauer Lände 12, 1090 Wien",
+   "lineup": "Golpe, Rudosa",
+   "genres": [],
+   "kind": "",
+   "price": "",
+   "free": false,
+   "hard": false,
+   "url": "https://www.daswerk.org/program",
+   "tickets": "",
+   "instagram": "",
+   "note": "Genre nicht angegeben – der Club spielt meist Techno.",
+   "source": "Das Werk",
+   "first_seen": "2026-12-26",
+   "updated": "2026-12-26",
+   "id": "2027-01-22-das-werk-golpe-invites-w-rudosa"
   },
   {
    "title": "MIXED w/ DJ GUESTLIST",
@@ -376,28 +442,6 @@
    "first_seen": "2026-12-22",
    "updated": "2026-12-26",
    "id": "2027-01-23-grelle-forelle-fjaak-turbo"
-  },
-  {
-   "title": "Rave am Mittwoch",
-   "date": "2027-01-27",
-   "venue": "Das Werk",
-   "start": "23:00",
-   "end": "",
-   "address": "Spittelauer Lände 12, 1090 Wien",
-   "lineup": "",
-   "genres": [],
-   "kind": "Wöchentlich",
-   "price": "",
-   "free": false,
-   "hard": false,
-   "url": "https://www.daswerk.org/program",
-   "tickets": "",
-   "instagram": "",
-   "note": "Genre nicht angegeben – der Club spielt meist Techno.",
-   "source": "Das Werk",
-   "first_seen": "2026-12-26",
-   "updated": "2026-12-26",
-   "id": "2027-01-27-das-werk-rave-am-mittwoch"
   },
   {
    "title": "MAHLWERK w/ Supergloss & DJ Hyperdrive",
