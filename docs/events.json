@@ -1,8 +1,8 @@
 {
  "meta": {
-  "updated_at": "2026-12-26T11:58:44+01:00",
-  "count": 12,
-  "new_count": 1,
+  "updated_at": "2026-12-26T17:52:03+01:00",
+  "count": 17,
+  "new_count": 6,
   "seeded": "2026-12-12",
   "sources": [
    {
@@ -14,7 +14,7 @@
    {
     "name": "Das Werk",
     "url": "https://www.daswerk.org/program",
-    "note": "3 Abende",
+    "note": "9 Abende",
     "ok": true
    },
    {
@@ -30,7 +30,7 @@
     "ok": true
    }
   ],
-  "note": "12 kommende Abende, davon 1 heute neu."
+  "note": "17 kommende Abende, davon 6 heute neu."
  },
  "events": [
   {
@@ -166,13 +166,35 @@
    "free": false,
    "hard": false,
    "url": "https://ohschonhell.at/date/das-werk-wien-02-01-2027-techno-obscene-37",
-   "tickets": "",
+   "tickets": "https://www.eventim-light.com/at/a/623a01d54f99ba1c8b632d22/e/6b1fd896ce501e7a99a6fdb8?lang=de",
    "instagram": "",
    "note": "",
-   "source": "oh schon hell",
+   "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-16",
    "updated": "2026-12-26",
    "id": "2027-01-02-das-werk-techno-obscene-37"
+  },
+  {
+   "title": "Rave am Mittwoch",
+   "date": "2027-01-06",
+   "venue": "Das Werk",
+   "start": "23:00",
+   "end": "",
+   "address": "Spittelauer Lände 12, 1090 Wien",
+   "lineup": "",
+   "genres": [],
+   "kind": "Wöchentlich",
+   "price": "",
+   "free": false,
+   "hard": false,
+   "url": "https://www.daswerk.org/program",
+   "tickets": "",
+   "instagram": "",
+   "note": "Genre nicht angegeben – der Club spielt meist Techno.",
+   "source": "Das Werk",
+   "first_seen": "2026-12-26",
+   "updated": "2026-12-26",
+   "id": "2027-01-06-das-werk-rave-am-mittwoch"
   },
   {
    "title": "George Radsport | Grelle Forelle Club Night",
@@ -197,6 +219,53 @@
    "id": "2027-01-08-grelle-forelle-george-radsport-grelle-forelle-club-night"
   },
   {
+   "title": "Herzfrequenz Resident Flinta* Showcase",
+   "date": "2027-01-08",
+   "venue": "Das Werk",
+   "start": "23:00",
+   "end": "",
+   "address": "Spittelauer Lände 12, 1090 Wien",
+   "lineup": "rantom.official, joey.vienna, babu104, 0promille, melissah_official, keha__, dorah.bpm, dj_wolle1, crystal.o.vienna",
+   "genres": [
+    "Hardtechno",
+    "Hard Bounce"
+   ],
+   "kind": "",
+   "price": "",
+   "free": false,
+   "hard": true,
+   "url": "https://www.daswerk.org/program",
+   "tickets": "",
+   "instagram": "",
+   "note": "",
+   "source": "Das Werk",
+   "first_seen": "2026-12-26",
+   "updated": "2026-12-26",
+   "id": "2027-01-08-das-werk-herzfrequenz-resident-flinta-showcase"
+  },
+  {
+   "title": "Rave am Mittwoch",
+   "date": "2027-01-13",
+   "venue": "Das Werk",
+   "start": "23:00",
+   "end": "",
+   "address": "Spittelauer Lände 12, 1090 Wien",
+   "lineup": "",
+   "genres": [],
+   "kind": "Wöchentlich",
+   "price": "",
+   "free": false,
+   "hard": false,
+   "url": "https://www.daswerk.org/program",
+   "tickets": "",
+   "instagram": "",
+   "note": "Genre nicht angegeben – der Club spielt meist Techno.",
+   "source": "Das Werk",
+   "first_seen": "2026-12-26",
+   "updated": "2026-12-26",
+   "id": "2027-01-13-das-werk-rave-am-mittwoch"
+  },
+  {
    "title": "FISH MARKET w/ Oscar Mulero",
    "date": "2027-01-15",
    "venue": "Grelle Forelle",
@@ -217,6 +286,28 @@
    "first_seen": "2026-12-16",
    "updated": "2026-12-26",
    "id": "2027-01-15-grelle-forelle-fish-market-w-oscar-mulero"
+  },
+  {
+   "title": "Rave am Mittwoch",
+   "date": "2027-01-20",
+   "venue": "Das Werk",
+   "start": "23:00",
+   "end": "",
+   "address": "Spittelauer Lände 12, 1090 Wien",
+   "lineup": "",
+   "genres": [],
+   "kind": "Wöchentlich",
+   "price": "",
+   "free": false,
+   "hard": false,
+   "url": "https://www.daswerk.org/program",
+   "tickets": "",
+   "instagram": "",
+   "note": "Genre nicht angegeben – der Club spielt meist Techno.",
+   "source": "Das Werk",
+   "first_seen": "2026-12-26",
+   "updated": "2026-12-26",
+   "id": "2027-01-20-das-werk-rave-am-mittwoch"
   },
   {
    "title": "MIXED w/ DJ GUESTLIST",
@@ -285,6 +376,28 @@
    "first_seen": "2026-12-22",
    "updated": "2026-12-26",
    "id": "2027-01-23-grelle-forelle-fjaak-turbo"
+  },
+  {
+   "title": "Rave am Mittwoch",
+   "date": "2027-01-27",
+   "venue": "Das Werk",
+   "start": "23:00",
+   "end": "",
+   "address": "Spittelauer Lände 12, 1090 Wien",
+   "lineup": "",
+   "genres": [],
+   "kind": "Wöchentlich",
+   "price": "",
+   "free": false,
+   "hard": false,
+   "url": "https://www.daswerk.org/program",
+   "tickets": "",
+   "instagram": "",
+   "note": "Genre nicht angegeben – der Club spielt meist Techno.",
+   "source": "Das Werk",
+   "first_seen": "2026-12-26",
+   "updated": "2026-12-26",
+   "id": "2027-01-27-das-werk-rave-am-mittwoch"
   },
   {
    "title": "MAHLWERK w/ Supergloss & DJ Hyperdrive",
