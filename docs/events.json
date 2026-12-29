@@ -1,14 +1,14 @@
 {
  "meta": {
-  "updated_at": "2026-12-29T02:06:04+01:00",
-  "count": 20,
-  "new_count": 0,
+  "updated_at": "2026-12-29T13:33:05+01:00",
+  "count": 21,
+  "new_count": 1,
   "seeded": "2026-12-12",
   "sources": [
    {
     "name": "oh schon hell",
     "url": "https://ohschonhell.at/",
-    "note": "11 Abende",
+    "note": "12 Abende",
     "ok": true
    },
    {
@@ -30,7 +30,7 @@
     "ok": true
    }
   ],
-  "note": "20 kommende Abende, davon 0 heute neu."
+  "note": "21 kommende Abende, davon 1 heute neu."
  },
  "events": [
   {
@@ -461,6 +461,32 @@
    "first_seen": "2026-12-26",
    "updated": "2026-12-29",
    "id": "2027-01-29-grelle-forelle-mahlwerk-w-supergloss-und-dj-hyperdrive"
+  },
+  {
+   "title": "SOUNDHOUSE with Telicho, Mize Hetner & Fabian Hofer",
+   "date": "2027-01-30",
+   "venue": "Tagada Club",
+   "start": "20:00",
+   "end": "02:00",
+   "address": "Brunnengasse 76, 1160 Wien",
+   "lineup": "",
+   "genres": [
+    "Techno",
+    "Acid",
+    "Hypnotic"
+   ],
+   "kind": "",
+   "price": "",
+   "free": false,
+   "hard": false,
+   "url": "https://ohschonhell.at/date/tagada-club-wien-30-01-2027-soundhouse-with-telicho-mize-hetner-und-fabian-hofer",
+   "tickets": "",
+   "instagram": "",
+   "note": "Auch House.",
+   "source": "oh schon hell",
+   "first_seen": "2026-12-29",
+   "updated": "2026-12-29",
+   "id": "2027-01-30-tagada-club-soundhouse-with-telicho-mize-hetner-und-fabian-hof"
   },
   {
    "title": "FLASHBACK – Techno Classics “Allstars” @ Grelle Forelle",
