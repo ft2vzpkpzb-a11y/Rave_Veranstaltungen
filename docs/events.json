@@ -1,8 +1,8 @@
 {
  "meta": {
-  "updated_at": "2026-12-30T12:53:32+01:00",
+  "updated_at": "2026-12-30T23:46:47+01:00",
   "count": 21,
-  "new_count": 0,
+  "new_count": 1,
   "seeded": "2026-12-12",
   "sources": [
    {
@@ -30,7 +30,7 @@
     "ok": true
    }
   ],
-  "note": "21 kommende Abende, davon 0 heute neu."
+  "note": "21 kommende Abende, davon 1 heute neu."
  },
  "events": [
   {
@@ -148,6 +148,28 @@
    "first_seen": "2026-12-16",
    "updated": "2026-12-30",
    "id": "2027-01-02-das-werk-techno-obscene-37"
+  },
+  {
+   "title": "Hit it Hard hosted by GDN",
+   "date": "2027-01-05",
+   "venue": "Das Werk",
+   "start": "23:00",
+   "end": "",
+   "address": "Spittelauer Lände 12, 1090 Wien",
+   "lineup": "Aner, Anatol, Luzzt, Trugbild, Gopnikbarbie",
+   "genres": [],
+   "kind": "",
+   "price": "",
+   "free": false,
+   "hard": false,
+   "url": "https://www.daswerk.org/program",
+   "tickets": "https://www.eventim-light.com/at/a/623a01d54f99ba1c8b632d22/e/6b340e4c1754231cb8a5ec0c",
+   "instagram": "",
+   "note": "Genre nicht angegeben – der Club spielt meist Techno.",
+   "source": "Das Werk",
+   "first_seen": "2026-12-30",
+   "updated": "2026-12-30",
+   "id": "2027-01-05-das-werk-hit-it-hard-hosted-by-gdn"
   },
   {
    "title": "Rave am Mittwoch",
@@ -417,28 +439,6 @@
    "first_seen": "2026-12-22",
    "updated": "2026-12-30",
    "id": "2027-01-23-grelle-forelle-fjaak-turbo"
-  },
-  {
-   "title": "Synergy",
-   "date": "2027-01-23",
-   "venue": "Das Werk",
-   "start": "23:00",
-   "end": "",
-   "address": "Spittelauer Lände 12, 1090 Wien",
-   "lineup": "",
-   "genres": [],
-   "kind": "",
-   "price": "",
-   "free": false,
-   "hard": false,
-   "url": "https://www.daswerk.org/program",
-   "tickets": "",
-   "instagram": "",
-   "note": "Genre nicht angegeben – der Club spielt meist Techno.",
-   "source": "Das Werk",
-   "first_seen": "2026-12-27",
-   "updated": "2026-12-30",
-   "id": "2027-01-23-das-werk-synergy"
   },
   {
    "title": "MAHLWERK w/ Supergloss & DJ Hyperdrive",
