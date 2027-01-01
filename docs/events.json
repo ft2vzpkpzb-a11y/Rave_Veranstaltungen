@@ -1,86 +1,38 @@
 {
  "meta": {
-  "updated_at": "2026-12-31T23:40:14+01:00",
-  "count": 21,
-  "new_count": 1,
+  "updated_at": "2027-01-01T13:49:38+01:00",
+  "count": 18,
+  "new_count": 0,
   "seeded": "2026-12-12",
   "sources": [
    {
     "name": "oh schon hell",
     "url": "https://ohschonhell.at/",
-    "note": "11 Abende",
+    "note": "10 Abende",
     "ok": true
    },
    {
     "name": "Das Werk",
     "url": "https://www.daswerk.org/program",
-    "note": "11 Abende",
+    "note": "10 Abende",
     "ok": true
    },
    {
     "name": "volume.at",
     "url": "https://www.volume.at/events/?genre=techno",
-    "note": "1 Abend",
+    "note": "0 Abende",
     "ok": true
    },
    {
     "name": "Kein Sonntag ohne Techno",
     "url": "https://ksot.ticket.io/",
-    "note": "1 Abend",
+    "note": "0 Abende",
     "ok": true
    }
   ],
-  "note": "21 kommende Abende, davon 1 heute neu."
+  "note": "18 kommende Abende, davon 0 heute neu."
  },
  "events": [
-  {
-   "title": "THE GRAND NYE | SCHLOSS COBENZL",
-   "date": "2026-12-31",
-   "venue": "Schloss Cobenzl",
-   "start": "20:00",
-   "end": "05:00",
-   "address": "Am Cobenzl 94, 1190 Wien",
-   "lineup": "",
-   "genres": [
-    "Techno"
-   ],
-   "kind": "",
-   "price": "ab €5",
-   "free": false,
-   "hard": false,
-   "url": "https://ksot.ticket.io/Lr8xCx17/",
-   "tickets": "https://ksot.ticket.io/Lr8xCx17/",
-   "instagram": "",
-   "note": "",
-   "source": "Kein Sonntag ohne Techno",
-   "first_seen": "2026-12-12",
-   "updated": "2026-12-31",
-   "id": "2026-12-31-schloss-cobenzl-the-grand-nye-schloss-cobenzl"
-  },
-  {
-   "title": "NYE 2027 | Grelle Forelle",
-   "date": "2026-12-31",
-   "venue": "Grelle Forelle",
-   "start": "22:00",
-   "end": "04:00",
-   "address": "Spittelauer Lände 12, 1090 Wien",
-   "lineup": "Marcel Fengler b2b Steya, Alex Maurer, Manu:Ra, Purrdition b2b Kat Ze",
-   "genres": [
-    "Techno"
-   ],
-   "kind": "",
-   "price": "",
-   "free": false,
-   "hard": false,
-   "url": "https://ohschonhell.at/date/grelle-forelle-wien-31-12-2026-nye-2027-grelle-forelle",
-   "tickets": "https://www.eventim-light.com/at/a/69284c91e54d302ec82b2635/e/6b0584aa85f92abbf4ee0b05?lang=de",
-   "instagram": "",
-   "note": "",
-   "source": "oh schon hell, volume.at",
-   "first_seen": "2026-12-12",
-   "updated": "2026-12-31",
-   "id": "2026-12-31-grelle-forelle-nye-2027-grelle-forelle"
-  },
   {
    "title": "New Years Rave",
    "date": "2026-12-31",
@@ -88,19 +40,19 @@
    "start": "01:00",
    "end": "07:00",
    "address": "Spittelauer Lände 12, Stadtbahnbogen 331., 1090 Wien",
-   "lineup": "Arman Shadow, Trugbild, Rantom, Joey b2b DJ Wolle, Discosoda, DJ Wifi, Wo. Izzy, Kandy, Felinightingale, Kristus, Pinlotion b2b Qaoz, Luzzt",
+   "lineup": "",
    "genres": [],
    "kind": "",
    "price": "",
    "free": false,
    "hard": false,
    "url": "https://ohschonhell.at/date/das-werk-wien-01-01-2027-new-years-rave",
-   "tickets": "https://www.eventim-light.com/at/a/623a01d54f99ba1c8b632d22/e/6b1d7c35a825c2f98576aea9",
+   "tickets": "",
    "instagram": "",
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
-   "source": "oh schon hell, Das Werk",
+   "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2026-12-31-das-werk-new-years-rave"
   },
   {
@@ -124,7 +76,7 @@
    "note": "",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-02-das-werk-techno-obscene-37"
   },
   {
@@ -146,7 +98,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-30",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-05-das-werk-hit-it-hard-hosted-by-gdn"
   },
   {
@@ -168,7 +120,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-26",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-06-das-werk-rave-am-mittwoch"
   },
   {
@@ -190,7 +142,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-08-grelle-forelle-george-radsport-grelle-forelle-club-night"
   },
   {
@@ -215,7 +167,7 @@
    "note": "",
    "source": "Das Werk",
    "first_seen": "2026-12-26",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-08-das-werk-herzfrequenz-resident-flinta-showcase"
   },
   {
@@ -237,7 +189,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-26",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-13-das-werk-rave-am-mittwoch"
   },
   {
@@ -259,7 +211,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-26",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-15-das-werk-dystopia"
   },
   {
@@ -281,7 +233,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-15-grelle-forelle-fish-market-w-oscar-mulero"
   },
   {
@@ -303,7 +255,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-26",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-16-das-werk-reflect-pres-metaraph"
   },
   {
@@ -325,7 +277,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-26",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-20-das-werk-rave-am-mittwoch"
   },
   {
@@ -347,7 +299,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-26",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-22-das-werk-golpe-invites-w-rudosa"
   },
   {
@@ -369,7 +321,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-19",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-22-grelle-forelle-mixed-w-dj-guestlist"
   },
   {
@@ -393,7 +345,7 @@
    "note": "",
    "source": "oh schon hell",
    "first_seen": "2026-12-19",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-22-praterdome-triple-a-events-presents-access-another-atmosphere"
   },
   {
@@ -415,7 +367,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-22",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-23-grelle-forelle-fjaak-turbo"
   },
   {
@@ -437,7 +389,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-31",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-23-das-werk-synergy"
   },
   {
@@ -459,7 +411,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-26",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-29-grelle-forelle-mahlwerk-w-supergloss-und-dj-hyperdrive"
   },
   {
@@ -485,7 +437,7 @@
    "note": "Auch House.",
    "source": "oh schon hell",
    "first_seen": "2026-12-29",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-30-tagada-club-soundhouse-with-telicho-mize-hetner-und-fabian-hof"
   },
   {
@@ -509,7 +461,7 @@
    "note": "",
    "source": "oh schon hell",
    "first_seen": "2026-12-27",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "id": "2027-01-30-grelle-forelle-flashback-techno-classics-allstars-grelle-forelle"
   }
  ]
