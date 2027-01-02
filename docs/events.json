@@ -1,20 +1,20 @@
 {
  "meta": {
-  "updated_at": "2027-01-01T23:45:24+01:00",
-  "count": 18,
-  "new_count": 0,
+  "updated_at": "2027-01-02T12:29:33+01:00",
+  "count": 19,
+  "new_count": 1,
   "seeded": "2026-12-12",
   "sources": [
    {
     "name": "oh schon hell",
     "url": "https://ohschonhell.at/",
-    "note": "10 Abende",
+    "note": "9 Abende",
     "ok": true
    },
    {
     "name": "Das Werk",
     "url": "https://www.daswerk.org/program",
-    "note": "10 Abende",
+    "note": "11 Abende",
     "ok": true
    },
    {
@@ -30,31 +30,9 @@
     "ok": true
    }
   ],
-  "note": "18 kommende Abende, davon 0 heute neu."
+  "note": "19 kommende Abende, davon 1 heute neu."
  },
  "events": [
-  {
-   "title": "New Years Rave",
-   "date": "2026-12-31",
-   "venue": "Das Werk",
-   "start": "01:00",
-   "end": "07:00",
-   "address": "Spittelauer Lände 12, Stadtbahnbogen 331., 1090 Wien",
-   "lineup": "",
-   "genres": [],
-   "kind": "",
-   "price": "",
-   "free": false,
-   "hard": false,
-   "url": "https://ohschonhell.at/date/das-werk-wien-01-01-2027-new-years-rave",
-   "tickets": "",
-   "instagram": "",
-   "note": "Genre nicht angegeben – der Club spielt meist Techno.",
-   "source": "oh schon hell",
-   "first_seen": "2026-12-16",
-   "updated": "2027-01-01",
-   "id": "2026-12-31-das-werk-new-years-rave"
-  },
   {
    "title": "TECHNO OBSCENE #37",
    "date": "2027-01-02",
@@ -76,7 +54,7 @@
    "note": "",
    "source": "oh schon hell, Das Werk",
    "first_seen": "2026-12-16",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-02-das-werk-techno-obscene-37"
   },
   {
@@ -98,7 +76,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-30",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-05-das-werk-hit-it-hard-hosted-by-gdn"
   },
   {
@@ -120,7 +98,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-26",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-06-das-werk-rave-am-mittwoch"
   },
   {
@@ -142,7 +120,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-08-grelle-forelle-george-radsport-grelle-forelle-club-night"
   },
   {
@@ -167,7 +145,7 @@
    "note": "",
    "source": "Das Werk",
    "first_seen": "2026-12-26",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-08-das-werk-herzfrequenz-resident-flinta-showcase"
   },
   {
@@ -189,7 +167,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-26",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-13-das-werk-rave-am-mittwoch"
   },
   {
@@ -211,7 +189,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-26",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-15-das-werk-dystopia"
   },
   {
@@ -233,7 +211,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-16",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-15-grelle-forelle-fish-market-w-oscar-mulero"
   },
   {
@@ -255,7 +233,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-26",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-16-das-werk-reflect-pres-metaraph"
   },
   {
@@ -277,7 +255,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-26",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-20-das-werk-rave-am-mittwoch"
   },
   {
@@ -299,7 +277,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-26",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-22-das-werk-golpe-invites-w-rudosa"
   },
   {
@@ -321,7 +299,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-19",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-22-grelle-forelle-mixed-w-dj-guestlist"
   },
   {
@@ -345,7 +323,7 @@
    "note": "",
    "source": "oh schon hell",
    "first_seen": "2026-12-19",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-22-praterdome-triple-a-events-presents-access-another-atmosphere"
   },
   {
@@ -367,7 +345,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-22",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-23-grelle-forelle-fjaak-turbo"
   },
   {
@@ -389,8 +367,30 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "Das Werk",
    "first_seen": "2026-12-31",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-23-das-werk-synergy"
+  },
+  {
+   "title": "Rave am Mittwoch",
+   "date": "2027-01-27",
+   "venue": "Das Werk",
+   "start": "23:00",
+   "end": "",
+   "address": "Spittelauer Lände 12, 1090 Wien",
+   "lineup": "",
+   "genres": [],
+   "kind": "Wöchentlich",
+   "price": "",
+   "free": false,
+   "hard": false,
+   "url": "https://www.daswerk.org/program",
+   "tickets": "",
+   "instagram": "",
+   "note": "Genre nicht angegeben – der Club spielt meist Techno.",
+   "source": "Das Werk",
+   "first_seen": "2027-01-02",
+   "updated": "2027-01-02",
+   "id": "2027-01-27-das-werk-rave-am-mittwoch"
   },
   {
    "title": "MAHLWERK w/ Supergloss & DJ Hyperdrive",
@@ -411,7 +411,7 @@
    "note": "Genre nicht angegeben – der Club spielt meist Techno.",
    "source": "oh schon hell",
    "first_seen": "2026-12-26",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-29-grelle-forelle-mahlwerk-w-supergloss-und-dj-hyperdrive"
   },
   {
@@ -437,7 +437,7 @@
    "note": "Auch House.",
    "source": "oh schon hell",
    "first_seen": "2026-12-29",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-30-tagada-club-soundhouse-with-telicho-mize-hetner-und-fabian-hof"
   },
   {
@@ -461,7 +461,7 @@
    "note": "",
    "source": "oh schon hell",
    "first_seen": "2026-12-27",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "id": "2027-01-30-grelle-forelle-flashback-techno-classics-allstars-grelle-forelle"
   }
  ]
